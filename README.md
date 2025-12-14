@@ -1,7 +1,7 @@
 # USGS Earthquake Data Analysis (dbt Team Project)
 
 **Presented by**
-Kaung Myat Kyaw
+Kaung Myat Kyaw,
 Aye Pwint Phyu
 
 ---
