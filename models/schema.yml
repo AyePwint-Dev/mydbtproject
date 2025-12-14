@@ -1,0 +1,81 @@
+sources:
+  - name: usgs
+    schema: main
+    tables:
+      - name: earthquakes_raw
+
+seeds:
+  - name: usgs_10k_earthquake
+    description: "Region mapping for USGS earthquake locations."
+
+models:
+  - name: stg_earthquakes
+    description: "Staging table for USGS earthquake data with clean columns"
+    columns:
+      - name: event_id
+        description: "Unique ID for the earthquake event"
+        tests:
+          - not_null
+          - unique
+      
+      # - name: magnitude
+      #   description: "Magnitude of the earthquake"
+      #   tests:
+      #     - not_null
+      #     - magnitude_btw_0_10
+
+      - name: magnitude_type
+        description: "Type of magnitude measurement"
+        tests:
+          - not_null
+
+      - name: location
+        description: "Original location string"
+        tests:
+          - not_null
+
+      - name: sub_region
+        description: "City or area extracted from location"
+        tests:
+          - not_null
+
+      - name: region
+        description: "Country extracted from location"
+        tests:
+          - not_null
+
+      - name: latitude
+        description: "Latitude of the earthquake epicenter"
+        tests:
+          - not_null
+
+      - name: longitude
+        description: "Longitude of the earthquake epicenter"
+        tests:
+          - not_null
+
+      - name: depth
+        description: "Depth of the earthquake in km"
+        tests:
+          - not_null
+
+      - name: status
+        description: "Event review status"
+
+      - name: tsunami
+        description: "Indicator if tsunami occurred"
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+      - name: sig
+        description: "Significance score of the earthquake"
+
+      - name: sources
+        description: "Sources of the data"
+
+      - name: rms
+        description: "Root mean square of travel time residuals"
+
+      - name: title
+        description: "Title/summary of the earthquake event"

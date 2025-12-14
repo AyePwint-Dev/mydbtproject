@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+*.venv
+
+# dbt / DuckDB
+target/
+logs/
+*.duckdb
+*.db
+
+# Devcontainer / secrets
+.devcontainer/.env
+profiles.yml
+
+# VSCode / IDE
+.vscode/
